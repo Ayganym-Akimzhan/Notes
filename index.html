@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Creative notes</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding-top: 90px;
+        font-family: sans-serif;
+      }
+      .type_here {
+        width: 350px;
+        height: 60px;
+        font-size: 20px;
+        background-color: aliceblue;
+        border-radius: 15px;
+      }
+      .to {
+        font-family: fantasy;
+        font-size: 65px;
+        color: purple;
+      }
+      .head {
+        display: flex;
+        gap: 10px;
+      }
+      button {
+        width: 150px;
+        height: 65px;
+        font-size: 20px;
+        background-color: skyblue;
+        border-radius: 15px;
+      }
+      button:hover {
+        background-color: cornflowerblue;
+      }
+      .notes {
+        width: auto;
+        height: auto;
+        padding: 20px;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .overline {
+        text-decoration: line-through;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="to">To do list</h1>
+    <div class="head">
+      <input
+        class="type_here"
+        type="text"
+        placeholder="Type your note here...."
+      />
+      <button>Add note</button>
+    </div>
+    <div class="notes">
+      <div class="note"></div>
+    </div>
+    <img class="photo" src="choco.png" />
+    <script>
+      const input = document.querySelector(".type_here");
+      const button = document.querySelector("button");
+      const notes = document.querySelector(".notes");
+      const check = document.querySelector(".check");
+
+      button.addEventListener("click", function () {
+        if (input.value === "") return;
+
+        const note = document.createElement("div");
+
+        note.style.backgroundColor = "lightblue";
+        note.style.fontSize = "40px";
+        note.style.width = "500px";
+        note.style.height = "180px";
+        note.style.borderRadius = "15px";
+        note.style.height = "180px";
+        note.style.padding = "20px";
+        note.style.display = "flex";
+        note.style.justifyContent = "space-between";
+
+        // checkbox bolady 
+        const checkbox = document.createElement("button");
+
+        checkbox.style.width = "40px";
+        checkbox.style.height = "40px";
+        checkbox.style.borderRadius = "50%";
+
+        const text_written = document.createElement("span");
+        text_written.textContent = input.value;
+
+        checkbox.addEventListener("click", function () {
+          text_written.classList.toggle("overline");
+        });
+
+
+        
+        note.appendChild(text_written);
+        note.appendChild(checkbox);
+        notes.appendChild(note);
+        input.value = "";
+      });
+
+      const photo = document.querySelector(".photo");
+
+      photo.addEventListener("click", () => {
+        photo.src = photo.src.includes("choco.png") ? "cup.png" : "choco.png";
+      });
+    </script>
+  </body>
+</html>
