@@ -11,6 +11,7 @@
         align-items: center;
         min-height: 100vh;
         padding-top: 90px;
+        gap: 30px;
         font-family: sans-serif;
       }
       .type_here {
@@ -18,6 +19,7 @@
         height: 60px;
         font-size: 20px;
         background-color: aliceblue;
+        padding: 5px;
         border-radius: 15px;
       }
       .to {
@@ -31,7 +33,8 @@
       }
       button {
         width: 150px;
-        height: 65px;
+        height: 73px;
+
         font-size: 20px;
         background-color: skyblue;
         border-radius: 15px;
@@ -51,6 +54,40 @@
       .overline {
         text-decoration: line-through;
       }
+
+      .photos {
+        display: flex;
+        gap: 10px;
+      }
+      img {
+        width: 350px;
+        height: 300px;
+      }
+      span {
+        background: url("heart.png");
+        width: 100px;
+        height: 100px;
+        position: absolute;
+        pointer-events: none;
+        background-size: cover;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        animation: animate 6s linear;
+      }
+
+      @keyframes animate {
+        0% {
+          transform: translate(-50%, -50%);
+          opacity: 1;
+          filter: hue-rotate(0);
+        }
+        100% {
+          transform: translate(-50%, -5000%);
+          opacity: 0;
+          filter: hue-rotate(720deg);
+        }
+      }
     </style>
   </head>
   <body>
@@ -66,7 +103,21 @@
     <div class="notes">
       <div class="note"></div>
     </div>
-    <img class="photo" src="choco.png" />
+    <div class="photos">
+      <img class="photo1" src="choco.png" />
+      <img class="photo2" src="choco2.png" />
+      <img class="photo3" src="choco3.png" />
+    </div>
+    <div class="photos">
+      <img class="photo4" src="choco4.png" />
+      <img class="photo5" src="choco5.png" />
+      <img class="photo6" src="choco6.png" />
+    </div>
+    <div class="photos">
+      <img class="photo7" src="choco7.png" />
+      <img class="photo8" src="choco8.png" />
+      <img class="photo9" src="choco9.png" />
+    </div>
     <script>
       const input = document.querySelector(".type_here");
       const button = document.querySelector("button");
@@ -81,39 +132,107 @@
         note.style.backgroundColor = "lightblue";
         note.style.fontSize = "40px";
         note.style.width = "500px";
-        note.style.height = "180px";
+        note.style.height = "auto";
         note.style.borderRadius = "15px";
-        note.style.height = "180px";
-        note.style.padding = "20px";
+        note.style.padding = "10px";
         note.style.display = "flex";
         note.style.justifyContent = "space-between";
 
-        // checkbox bolady 
+        // checkbox bolady
         const checkbox = document.createElement("button");
 
         checkbox.style.width = "40px";
         checkbox.style.height = "40px";
         checkbox.style.borderRadius = "50%";
 
-        const text_written = document.createElement("span");
+        const text_written = document.createElement("h4");
         text_written.textContent = input.value;
 
         checkbox.addEventListener("click", function () {
           text_written.classList.toggle("overline");
         });
+        //checkbox
 
-
-        
         note.appendChild(text_written);
         note.appendChild(checkbox);
         notes.appendChild(note);
         input.value = "";
       });
 
-      const photo = document.querySelector(".photo");
+      const photo1 = document.querySelector(".photo1");
+      const photo2 = document.querySelector(".photo2");
+      const photo3 = document.querySelector(".photo3");
+      const photo4 = document.querySelector(".photo4");
+      const photo5 = document.querySelector(".photo5");
+      const photo6 = document.querySelector(".photo6");
+      const photo7 = document.querySelector(".photo7");
+      const photo8 = document.querySelector(".photo8");
+      const photo9 = document.querySelector(".photo9");
 
-      photo.addEventListener("click", () => {
-        photo.src = photo.src.includes("choco.png") ? "cup.png" : "choco.png";
+      photo1.addEventListener("click", () => {
+        photo1.src = photo1.src.includes("choco.png") ? "cup.png" : "choco.png";
+      });
+      photo2.addEventListener("click", () => {
+        photo2.src = photo2.src.includes("cup2.png")
+          ? "choco2.png"
+          : "cup2.png";
+      });
+      photo3.addEventListener("click", () => {
+        photo3.src = photo3.src.includes("choco3.png")
+          ? "cup3.png"
+          : "choco3.png";
+      });
+
+      photo4.addEventListener("click", () => {
+        photo4.src = photo4.src.includes("choco4.png")
+          ? "cup4.png"
+          : "choco4.png";
+      });
+
+      photo5.addEventListener("click", () => {
+        photo5.src = photo5.src.includes("choco5.png")
+          ? "cup5.png"
+          : "choco5.png";
+      });
+      photo6.addEventListener("click", () => {
+        photo6.src = photo6.src.includes("choco6.png")
+          ? "cup6.png"
+          : "choco6.png";
+      });
+      photo7.addEventListener("click", () => {
+        photo7.src = photo7.src.includes("choco7.png")
+          ? "cup7.png"
+          : "choco7.png";
+      });
+      photo8.addEventListener("click", () => {
+        photo8.src = photo8.src.includes("choco8.png")
+          ? "cup8.png"
+          : "choco8.png";
+      });
+
+      photo9.addEventListener("click", () => {
+        photo9.src = photo9.src.includes("choco9.png")
+          ? "cup9.png"
+          : "choco9.png";
+      });
+
+      ////
+      ////. animation
+      const bodyEl = document.querySelector("body");
+
+      bodyEl.addEventListener("mousemove", (event) => {
+        const xPos = event.offsetX;
+        const yPos = event.offsetY;
+        const spanEl = document.createElement("span");
+        spanEl.style.left = xPos + "px";
+        spanEl.style.top = yPos + "px";
+        const size = Math.random() * 100;
+        spanEl.style.width = size + "px";
+        spanEl.style.height = size + "px";
+        bodyEl.appendChild(spanEl);
+        setTimeout(() => {
+          spanEl.remove();
+        }, 3000);
       });
     </script>
   </body>
