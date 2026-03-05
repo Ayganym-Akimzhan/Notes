@@ -31,7 +31,7 @@
         display: flex;
         gap: 10px;
       }
-      button {
+      .button {
         width: 150px;
         height: 73px;
 
@@ -39,7 +39,7 @@
         background-color: skyblue;
         border-radius: 15px;
       }
-      button:hover {
+      .button:hover {
         background-color: cornflowerblue;
       }
       .notes {
@@ -63,19 +63,36 @@
         width: 350px;
         height: 300px;
       }
-      span {
-        background: url("heart.png");
-        width: 100px;
-        height: 100px;
-        position: absolute;
-        pointer-events: none;
-        background-size: cover;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        animation: animate 6s linear;
-      }
 
+      .note {
+        background-color: lightblue;
+        font-size: 40px;
+        width: 550px;
+        height: auto;
+        border-radius: 15px;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        padding-top: 30px;
+      }
+      .checkbox {
+        background-color: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-top: 50px;
+      }
+      .black {
+        background-color: black;
+      }
+      .close {
+        width: 30px;
+        height: 30px;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+      }
       @keyframes animate {
         0% {
           transform: translate(-50%, -50%);
@@ -88,6 +105,19 @@
           filter: hue-rotate(720deg);
         }
       }
+
+      span {
+        background: url("heart.png");
+        width: 100px;
+        height: 100px;
+        position: absolute;
+        pointer-events: none;
+        background-size: cover;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        animation: animate 6s linear;
+      }
     </style>
   </head>
   <body>
@@ -98,11 +128,9 @@
         type="text"
         placeholder="Type your note here...."
       />
-      <button>Add note</button>
+      <button class="button">Add note</button>
     </div>
-    <div class="notes">
-      <div class="note"></div>
-    </div>
+    <div class="notes"></div>
     <div class="photos">
       <img class="photo1" src="choco.png" />
       <img class="photo2" src="choco2.png" />
@@ -124,37 +152,32 @@
       const notes = document.querySelector(".notes");
       const check = document.querySelector(".check");
 
+      const black = document.querySelector(".black");
       button.addEventListener("click", function () {
         if (input.value === "") return;
 
         const note = document.createElement("div");
+        note.innerHTML = ` <div class="note">
+    <img class="close" src="icons8-close-50.png" />
 
-        note.style.backgroundColor = "lightblue";
-        note.style.fontSize = "40px";
-        note.style.width = "500px";
-        note.style.height = "auto";
-        note.style.borderRadius = "15px";
-        note.style.padding = "10px";
-        note.style.display = "flex";
-        note.style.justifyContent = "space-between";
+      <h4></h4>
+      <button class="checkbox"></button>
+    </div>`;
 
         // checkbox bolady
-        const checkbox = document.createElement("button");
+        const h4 = note.querySelector("h4");
+        h4.textContent = input.value;
 
-        checkbox.style.width = "40px";
-        checkbox.style.height = "40px";
-        checkbox.style.borderRadius = "50%";
-
-        const text_written = document.createElement("h4");
-        text_written.textContent = input.value;
-
+        const checkbox = note.querySelector(".checkbox");
         checkbox.addEventListener("click", function () {
-          text_written.classList.toggle("overline");
+          h4.classList.toggle("overline");
+          checkbox.classList.toggle("black");
         });
-        //checkbox
 
-        note.appendChild(text_written);
-        note.appendChild(checkbox);
+        const close = note.querySelector(".close");
+        close.addEventListener("click", function () {
+          notes.removeChild(note);
+        });
         notes.appendChild(note);
         input.value = "";
       });
